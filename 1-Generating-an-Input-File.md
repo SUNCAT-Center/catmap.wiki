@@ -11,12 +11,14 @@ The TableParser accepts inputs in a tab-separated text file. An example of the h
 
 {anchor:input_text}
 
-`surface_name    site_name   species_name  formation_energy    bulk_structure  frequencies reference
+```
+surface_name    site_name   species_name  formation_energy    bulk_structure  frequencies reference
 None            gas         CH4             0                   None            []          By Definition
 None            gas         H2O             0                   None            []          By Definition
 None            gas         H2              0                   None            [4401]      By Definition
 None            gas         CO              2.74                None            [2170]      Energy Environ. Sci., 3, 1311-1315 (2010)
-Pt              211         CO              1.113               fcc             []          J. Phys. Chem. C, 113 (24), 10548-10553 (2009)`
+Pt              211         CO              1.113               fcc             []          J. Phys. Chem. C, 113 (24), 10548-10553 (2009)
+```
 
 (Note that spaces instead of tab characters have been used here for readability. A functional input file should have fields separated by 1 tab character).
 

@@ -10,14 +10,14 @@ h3. File Structure
 The TableParser accepts inputs in a tab-separated text file. An example of the header and first few lines are provided below:
 
 {anchor:input_text}
-{code}
-surface_name    site_name   species_name  formation_energy    bulk_structure  frequencies reference
+
+`surface_name    site_name   species_name  formation_energy    bulk_structure  frequencies reference
 None            gas         CH4             0                   None            []          By Definition
 None            gas         H2O             0                   None            []          By Definition
 None            gas         H2              0                   None            [4401]      By Definition
 None            gas         CO              2.74                None            [2170]      Energy Environ. Sci., 3, 1311-1315 (2010)
-Pt              211         CO              1.113               fcc             []          J. Phys. Chem. C, 113 (24), 10548-10553 (2009)
-{code}
+Pt              211         CO              1.113               fcc             []          J. Phys. Chem. C, 113 (24), 10548-10553 (2009)`
+
 (Note that spaces instead of tab characters have been used here for readability. A functional input file should have fields separated by 1 tab character).
 
 The first line provides the titles for all columns. Note that *column order does not matter* but *header names do matter*. In other words, you could put the "site_name" column before the "surface_name" column, but you could not call the "site_name" column "site_labels". The following column titles are *required for a functional input file*:

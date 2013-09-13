@@ -354,7 +354,7 @@ vm.unique_only = True
 
 which gives us a plot for each elementary step:
 
-!all_rates.pdf|height=650, width=750!
+<img src="2_all_rates.png" alt="Rate Volcanoes" style="width: 650px;"/>
 
 We might also be interested in the production rate of CO2 rather than the rates of elementary steps (it is trivial to see that they are equivalent here, but this is not always the case). If we want to analyze this we need to include the "production_rate" in the outputs, re-run the model, and re-plot.
 
@@ -365,7 +365,7 @@ vm.plot_variable = 'production_rate'
 vm.plot(save='production_rate.pdf')
 ```
 
-!production_rate.pdf|height=300, width=350!
+<img src="2_production_rate.png" alt="Production rate volcanoes" style="width: 350px;"/>
 
 Now we can see whats going on, but its not very pretty (the colorbar is cutoff). We can make a few aesthetic improvements fairly simply:
 
@@ -376,7 +376,7 @@ vm.plot(save='pretty_production_rate.pdf')
 ```
 
 <a id="CO2rate"></a>
-!pretty_production_rate.pdf|height=300, width=350!
+<img src="2_pretty_production_rate.png" alt="Production rate volcano" style="width: 350px;"/>
 
 Ok, so its still not publishable, but its better. For more details on how to control the finer details of these plots see [4 - Advanced Features and Analysis](4 Advanced Features and Analysis).
 
@@ -390,7 +390,7 @@ vm.max = 1
 vm.plot(save='coverage.pdf')
 ```
 
-!coverage.pdf|height=300, width=750!
+<img src="2_coverage.png" alt="Adsorbate coverages" style="width: 750px;"/>
 
 Not the prettiest plot ever, but you get the point. We could re-adjust the subplots_adjust_kwargs to make this more readable, but that is left as an independent exercise.
 
@@ -401,7 +401,7 @@ vm.include_labels = ['CO_s']
 vm.plot(save='CO_coverage.pdf')
 ```
 
-!CO_coverage.pdf|height=300, width=350!
+<img src="2_CO_coverage.png" alt="CO coverage" style="width: 350px;"/>
 
 Note that the strings to use in "include_labels" can be found by examining the "output_labels" dictionary [from the log file](#output_labels); alternatively you can specify "include_indices = [0,1,...]" where the integers correspond to the indices of the plots to include.
 

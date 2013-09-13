@@ -77,37 +77,37 @@ This is an arbitrary string which notes the source of the information. Usually a
 <a id="formation_energy"></a>
 One key point for generating input files is that the energies are computed as a "generalized formation energy" relative to a *common reference":
 
-E ~i~ = U ~i~ - sum ~j~ (n ~j~ R ~j~ )
+E <sub>i</sub> = U <sub>i</sub> - &#931;<sub>j</sub> (n<sub>j</sub> R<sub>j</sub>)
 
-where E ~i~ is the "generalized formation energy" of species i, U ~i~ is the raw/DFT energy of species i, n ~j~ is the number of atomic species j in i, and R ~j~ is the reference energy of that atomic species. Mathematically this looks a little confusing (especially with such crude notation) but in practice it is pretty easy. For example, say we want to find the energy of gas-phase CO relative to carbon (C) in methane (CH4), oxygen (O) in H2O, and hydrogen (H) in molecular hydrogen (H2). We first compute the reference energies (R ~j~) for each atomic species:
+where E<sub>i</sub> is the "generalized formation energy" of species i, U<sub>i</sub> is the raw/DFT energy of species i, n<sub>j</sub> is the number of atomic species j in i, and R<sub>j</sub> is the reference energy of that atomic species. Mathematically this looks a little confusing (especially with such crude notation) but in practice it is pretty easy. For example, say we want to find the energy of gas-phase CO relative to carbon (C) in methane (CH4), oxygen (O) in H2O, and hydrogen (H) in molecular hydrogen (H2). We first compute the reference energies (R<sub>j</sub>) for each atomic species:
 
-R ~H~ = 0.5(U ~H2~)
-R ~C~ = U ~CH4~ - 4*R ~H~
-R ~O~ = U ~H2O~ - 2*R ~H~
+R<sub>H</sub> = 0.5(U<sub>H2</sub>)
+R<sub>C</sub> = U<sub>CH4</sub> - 4*R<sub>H</sub>
+R<sub>O</sub> = U<sub>H2O</sub> - 2*R<sub>H</sub>
 
 (where again U is a "raw" energy from an ab-initio calculation, or a "regular" formation energy from NIST).
 
 Now we can compute the "generalized formation energy" of CO as:
 
-E ~CO~ = U ~CO~ - R ~C~ - R ~O~
+E<sub>CO</sub> = U<sub>CO</sub> - R<sub>C</sub> - R<sub>O</sub>
 
 In the case where CO is adsorbed to a surface, say Pt(211), we can compute a "generalized" formation energy relative to the clean surface:
 
-E ~CO\*\@Pt(211)~ = U ~(Pt(211)+CO\*)~ - U ~Pt(211)~ - R ~C~ - R ~O~
+E<sub>CO*@Pt(211)</sub> = U<sub>(Pt(211)+CO*)</sub> - U<sub>Pt(211)</sub> - R<sub>C</sub> - R<sub>O</sub>
 
 One nice thing about the formation energy approach is that it does not distinguish between thermodynamic minima (adsorbed states) and saddle points (transition-states). Thus, it is possible to compute a formation energy of the C-O dissociation transition-state on Pt(211) as:
 
-E ~C-O@Pt(211)~ = U ~(Pt(211)+C-O)~ - U ~Pt(211)~ - R ~C~ - R ~O~
+E<sub>C-O@Pt(211)</sub> = U<sub>(Pt(211)+C-O)</sub> - U<sub>Pt(211)</sub> - R<sub>C</sub> - R<sub>O</sub>
 
 Then one could compute the barrier for C-O dissociation as:
 
-E ~C-O@Pt(211)~ - E ~CO\*\@Pt(211)~
+E<sub>C-O@Pt(211)</sub> - E<sub>CO*@Pt(211)</sub>
 
-If this still doesn't make sense, try working through the [example|#example] below.
+If this still doesn't make sense, try working through the [example](#example) below.
 
-In principle the choice of reference species is arbitrary since the reference energies R ~j~ cancel out in any relative quantities. However, in many cases it is necessary to use some correction scheme for the gas-phase energies if they are poorly described by the level of theory used (e.g. DFT). In this case it is best to select a reference set for which the reference species are well-described by the level of theory. For example, it is well-known that O2 and CO2 are not properly described by DFT, so it would not make sense to use these to compute the reference energies R ~j~. 
+In principle the choice of reference species is arbitrary since the reference energies R<sub>j</sub> cancel out in any relative quantities. However, in many cases it is necessary to use some correction scheme for the gas-phase energies if they are poorly described by the level of theory used (e.g. DFT). In this case it is best to select a reference set for which the reference species are well-described by the level of theory. For example, it is well-known that O2 and CO2 are not properly described by DFT, so it would not make sense to use these to compute the reference energies R<sub>j</sub>. 
 
-It is also worth re-iterating that the *same reference energies R ~j~ must be used for all energies in a given input file*. One can usually see which gas-phase species are used as references since their formation energies will be 0 by definition (see [above](#input_text)).
+It is also worth re-iterating that the *same reference energies R<sub>j</sub> must be used for all energies in a given input file*. One can usually see which gas-phase species are used as references since their formation energies will be 0 by definition (see [above](#input_text)).
 
 # Example
 <a id="example"></a>
@@ -116,14 +116,14 @@ In this example we will generate an input file for methane synthesis from CO and
 
 Take the simplified methanation reaction mechanism:
 
-CO ~(g)~ + * -> CO*
+CO<sub>(g)</sub> + * -> CO*
 CO* + * -> C* + O*
 O* + H* -> OH* (quasi-equilibrated)
-OH* + H* -> H2O ~(g)~ + 2*
+OH* + H* -> H2O<sub>(g)</sub> + 2*
 C* + H* -> CH* + * 
 CH* + H* -> CH2* + * (quasi-equilibrated)
 CH2* + H* -> CH3* + * (quasi-equilibrated)
-CH3* + H* -> CH4 ~(g)~ + 2* (quasi-equilibrated)
+CH3* + H* -> CH4<sub>(g)</sub> + 2* (quasi-equilibrated)
 
 Where * denotes a Rh(111) site. For this example we need energies of the following species:
 
@@ -231,7 +231,7 @@ for key in formation_energies:
 >>
 {code}
 
-This looks pretty good. The energies of our reference species (H2_gas, CH4_gas, and H2O_gas) are all 0 as expected, and all the numbers are of order 1. Usually if something goes wrong then the numbers will be similar to the raw DFT numbers (i.e. > 100 eV). We can also compute the CO dissociation barrier as E ~C-O~ - E ~CO~ = 3.68 eV. This is pretty high, but the surface is a close-packed (111) facet so this is not too surprising.
+This looks pretty good. The energies of our reference species (H2_gas, CH4_gas, and H2O_gas) are all 0 as expected, and all the numbers are of order 1. Usually if something goes wrong then the numbers will be similar to the raw DFT numbers (i.e. > 100 eV). We can also compute the CO dissociation barrier as E<sub>C-O</sub> - E<sub>CO</sub> = 3.68 eV. This is pretty high, but the surface is a close-packed (111) facet so this is not too surprising.
 
 Before making an input file we will want to get some vibrational frequencies. Again, lets just assume that these have previously been calculated by DFT and are stored in a Python dictionary as:
 

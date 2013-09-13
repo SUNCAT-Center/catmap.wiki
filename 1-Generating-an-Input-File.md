@@ -328,7 +328,7 @@ Rh  111 OH  0.323   [55, 340.9, 396.1, 670.3, 718.0, 3681.7]    Input File Tutor
 
 This particular example only creates input for a single surface, but it is fairly easy to see how one could construct a for-loop over several surfaces to create an input file with the energetics for multiple surfaces. Alternatively if you keep your data stored in a spreadsheet it should be possible to convert everything to a common reference and export the spreadsheet as tab-separated values (remember to get the header names right!).
 
-In case we want to check that the input can be parsed correctly, we could create a "dummy" ReactionModel and ask it to parse everything in. Normally this won't be necessary since you will have an actual ReactionModel that you want to use to test the parser (see the [2 - Creating a Micro-Kinetic Model](2 Creating a Micro-Kinetic Model) tutorial), but it is included here for reference.
+In case we want to check that the input can be parsed correctly, we could create a "dummy" ReactionModel and ask it to parse everything in. Normally this won't be necessary since you will have an actual ReactionModel that you want to use to test the parser (see the [2 - Creating a Microkinetic Model](2 Creating a Microkinetic Model) tutorial), but it is included here for reference.
 
 ```python
 #Test that input is parsed correctly

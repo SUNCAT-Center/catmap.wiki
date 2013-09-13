@@ -361,6 +361,7 @@ We might also be interested in the production rate of CO2 rather than the rates 
 ```python
 model.output_variables += ['production_rate']
 model.run()
+vm = analyze.VectorMap(model) #re-attach model with new output
 vm.plot_variable = 'production_rate'
 vm.plot(save='production_rate.pdf')
 ```

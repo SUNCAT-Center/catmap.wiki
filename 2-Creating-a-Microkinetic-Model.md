@@ -338,7 +338,8 @@ vm.plot(save='rate.pdf') #draw the plot and save it as "rate.pdf"
 
 The "save" keyword tells the plotter where to save the plot. You can set "save=False" in order to not save the plot. The plot() function returns the matplotlib figure object which can be further modified if necessary. If we run this script with "python mkm_job.py" we get the following plot:
 
-!rate.pdf|height=300, width=750!
+<img src="2_rate.png" alt="Rate Volcano" style="width: 750px;"/>
+
 
 This looks pretty similar to previously published results by [Falsig et. al.](http://onlinelibrary.wiley.com/doi/10.1002/anie.200801479/abstract), with minor differences to be expected since the model and inputs used here are slightly different.
 

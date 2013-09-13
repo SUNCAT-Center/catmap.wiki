@@ -343,7 +343,7 @@ The "save" keyword tells the plotter where to save the plot. You can set "save=F
 
 This looks pretty similar to previously published results by [Falsig et. al.](http://onlinelibrary.wiley.com/doi/10.1002/anie.200801479/abstract), with minor differences to be expected since the model and inputs used here are slightly different.
 
-We notice that the rates are given for CO adsorption and oxygen adsorption, but that associative CO~2~ desorption is not included. This is because it is identical to the plot for CO adsorption (due to the steady-state condition). If we want to include it we can do:
+We notice that the rates are given for CO adsorption and oxygen adsorption, but that associative CO<sub>2</sub> desorption is not included. This is because it is identical to the plot for CO adsorption (due to the steady-state condition). If we want to include it we can do:
 
 ```python
 vm.unique_only = False

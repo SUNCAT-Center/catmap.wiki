@@ -45,3 +45,5 @@ You can verify that everything went smoothly by importing the CatMAP module:
 $ python
 >>>import catmap
 ```
+
+Documentation (this wiki) is located in the catmap/docs folder, and is available online at https://github.com/ajmedford/catmap/wiki. The best place to start learning how to use the code is the [Tutorials](Tutorials)

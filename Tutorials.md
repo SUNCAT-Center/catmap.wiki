@@ -2,8 +2,8 @@ This page presents a collection of tutorials. It is suggested that first-time us
 *If you find any errors in the tutorials please [contact the developers](mailto:mkm-developers@stanford.edu).*
 
 * [1 - Generating an Input File](1 Generating an Input File)
-* [2 - Creating a Micro-Kinetic Model](2 Creating a Micro-Kinetic Model)
-* [3 - Refining a Micro-Kinetic Model](3 Refining a Micro-Kinetic Model)
+* [2 - Creating a Micro-Kinetic Model](2 Creating a Microkinetic Model)
+* [3 - Refining a Micro-Kinetic Model](3 Refining a Microkinetic Model)
 * 4 - Using Thermodynamic Descriptors (coming soon)
 * 5 - Including Adsorbate-Adsorbate Interactions (coming soon)
 * 6 - Advanced features and analysis (coming soon)

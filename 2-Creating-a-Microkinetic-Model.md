@@ -298,7 +298,7 @@ in the command line. You will now have an interactive python prompt where you ca
 
 The format of the "rate_map" and "coverage_map" is a list of lists where the first entry of each list is the point in descriptor space and the second is the rate/coverage. This is not particularly useful if you don't know what each number in the output corresponds to. You can find out by checking the "output_labels" dictionary:
 
-{anchor:output_labels}
+<a id="output_labels"></a>
 ```python
 >>> output_labels['coverage']
 ('CO_s','O_s')
@@ -374,10 +374,10 @@ vm.subplots_adjust_kwargs = {'left':0.2,'right':0.8,'bottom':0.15}
 vm.plot(save='pretty_production_rate.pdf')
 ```
 
-{anchor:CO2rate}
+<a id="CO2rate"></a>
 !pretty_production_rate.pdf|height=300, width=350!
 
-Ok, so its still not publishable, but its better. For more details on how to control the finer details of these plots see [4 - Advanced features and analysis].
+Ok, so its still not publishable, but its better. For more details on how to control the finer details of these plots see [4 - Advanced Features and Analysis](4 Advanced Features and Analysis).
 
 One more thing we might be interested in is the coverages of various intermediates. This can also be plotted with the VectorMap (since coverages are output as a 1-dimensional "vector"). However, we are going to want to make a few changes to the settings:
 

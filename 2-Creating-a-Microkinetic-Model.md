@@ -361,11 +361,12 @@ We might also be interested in the production rate of CO2 rather than the rates 
 ```python
 model.output_variables += ['production_rate']
 model.run()
-vm = analyze.VectorMap(model) #re-attach model with new output
+vm.production_rate_map = model.production_rate_map #attach map
+vm.threshold = 1e-30 #do not plot rates below this
 vm.plot_variable = 'production_rate'
 vm.plot(save='production_rate.pdf')
 ```
-
+In the line commented "attach map" we point the VectorMap instance to the new output from the model. This line is not necessary if the output had been included in the original "output_variables". We also note that the "threshold" variable will be discussed in the [next tutorial](3 Refining a Microkinetic Model).
 <img src="2_production_rate.png" alt="Production rate volcanoes" style="width: 350px;"/>
 
 Now we can see whats going on, but its not very pretty (the colorbar is cutoff). We can make a few aesthetic improvements fairly simply:

@@ -3,7 +3,7 @@ In this tutorial we will take the simple CO oxidation model presented in [2 - Cr
 * [Adding elementary steps](#newsteps) (refining the mechanism)
 * [Adding multiple sites](#newsites) (refining the active site structure)
 * [Sensitivity analyses](#ratecontrol) (refining the inputs to the model)
-* [Refining numerical accuracy (resolution, tolerance, etc.)](#numerical)
+* [Refining numerical accuracy](#numerical) (resolution, tolerance, etc.)
 
 These sections do not need to be followed sequentially. For each one we will start with the same setup file and input file from [2 - Creating a Microkinetic Model](2 Creating a Microkinetic Model). We will use a slightly more efficient submission script:
 

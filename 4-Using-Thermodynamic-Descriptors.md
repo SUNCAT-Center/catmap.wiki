@@ -80,3 +80,12 @@ species_definitions['O2_g'] = {'concentration':1./3.}
 species_definitions['CO2_g'] = {'concentration':0}
 ```
 Note that this "concentration" is not normalized - the total pressure of a gas at any total pressure will be given by concentration*P where P is the total pressure. Thus, if the concentrations do not sum to 1 then the  "pressure" axis will be incorrect.
+
+After making these changes we can run the "submission script" with:
+
+```sh
+python mkm_job.py
+```
+which should give the usual kind of output. When it finishes you should see the following "production_rate.pdf" in the folder:
+
+<img src="4_production_rate.png" style="width: 350px;"/>

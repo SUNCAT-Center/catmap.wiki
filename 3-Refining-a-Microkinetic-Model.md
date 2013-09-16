@@ -224,7 +224,7 @@ Here we have assumed that there are 5\% step sites, and 95\% terrace sites. Now 
 
 <img src="3_dual_pretty_production_rate.png" style="width: 350px;"/>
 
-which clearly shows Pt and Pd as the best CO oxidation catalysts (as we would expect). It is a little worrying that Ag is predicted to be better than Rh, but this could be due to neglecting some mechanism (e.g. O-O-CO), lack of adsorbate-adsorbate interactions, or issues with the DFT input energies.
+which clearly shows Pt and Pd as the best CO oxidation catalysts (as we would expect). It is a little worrying that Ag is predicted to be better than Rh, but this could be due to neglecting some mechanism (e.g. O-O-CO), neglecting zero-point and free energy contributions for adsorbates, lack of adsorbate-adsorbate interactions, or issues with the DFT input energies.
 
 ### Sensitivity Analyses
 <a id="ratecontrol"></a>

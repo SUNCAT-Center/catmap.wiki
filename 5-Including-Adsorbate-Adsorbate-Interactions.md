@@ -31,6 +31,7 @@ vm.plot_variable = 'coverage' #tell the model which output to plot
 vm.log_scale = False #coverage should not be plotted on a log-scale
 vm.min = 0 #minimum coverage
 vm.max = 1 #maximum coverage
+vm.subplots_adjust_kwargs = {'left':0.2,'right':0.8,'bottom':0.15,'wspace':0.6}
 vm.plot(save='coverage.pdf')
 ```
 We use the same input file (energies.txt) and start with the same setup file (CO_oxidation.mkm) from [Tutorial 2](2 Creating a Microkinetic Model). Note that each section assumes you are starting with the "fresh" CO_oxidation.mkm file from [Tutorial 2](2 Creating a Microkinetic Model).
@@ -90,3 +91,11 @@ This is pretty consistent with what we might expect. The model converges everywh
 
 ## Coverage dependent adsorption eneriges
 <a id=interactions></a>
+A more powerful method for including adsorbate-adsorbate interactions is to allow adsorption energies to depend on the coverages the adsorbates. This is still relatively crude compared to an explicit lattice method like kinetic Monte Carlo, but it should provide a good picture of the first-order effects of coverage . Of course there are many ways to parameterize such a model, but there is currently only one option implemented in CatMAP - the "linear filter adsorption energy" model. We will first introduce the model, then look at how to use it in CatMAP
+
+### Linear filter adsorption energy model
+In this model we assume that adsorption energies follow the following relationship:
+
+<img src="5_interaction_energy.png" style="width: 500px;"/>
+
+where E<sub>i</sub> is the [generalized formation energy](1 Generating an Input File#formation_energy) for species *i*, |&theta;|<sub>j</sub> is the total coverage of occupied sites for the site on which adsorbate *j* is adsorbed, and **F** is the "filter function" which is usually some smoothed piecewise linear function and will be discussed later. When computing the Jacobian matrix for the system we will also need the derivative of the 

@@ -4,7 +4,7 @@ This page presents a collection of tutorials. It is suggested that first-time us
 * [1 - Generating an Input File](1 Generating an Input File)
 * [2 - Creating a Micro-Kinetic Model](2 Creating a Microkinetic Model)
 * [3 - Refining a Micro-Kinetic Model](3 Refining a Microkinetic Model)
-* 4 - Using Thermodynamic Descriptors (coming soon)
+* [4 - Using Thermodynamic Descriptors](4 Using Thermodynamic Descriptors)
 * 5 - Including Adsorbate-Adsorbate Interactions (coming soon)
 * 6 - Advanced features and analysis (coming soon)
 * 7 - Special cases and work-arounds (coming soon)

@@ -100,3 +100,7 @@ descriptor_ranges = [[400,1000],[-8,3]]
 Note that the "log" in this notation refers to a base 10 logarithm so that the plot produced is the same as before, but with pressure on a log scale. If we now run the submission script we get the following output:
 
 <img src="4_log_production_rate.png" style="width: 500px;"/>
+
+This looks a little nicer than the previous plot since the low pressure behavior has higher resolution.
+
+We can see from this tutorial that it is fairly easy to move between a micro-kinetic model for a screening study and one for a "reaction condition" study (and vice-versa). Only a few lines of the "setup file" need to be changed. This is one advantage of CatMAP - once you setup a reaction model once you can re-use it for several different analyses.

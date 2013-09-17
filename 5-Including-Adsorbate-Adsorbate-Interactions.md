@@ -13,3 +13,4 @@ We will continue with the CO oxidation example to avoid having to create complet
 One very simple way of including adsorbate interactions is the "hard sphere exclusion" model. Actually, we have already assumed this (each site can have only 0 or 1 adsorbate), but we can also extend the assumption to allow adsorbates to occupy more than 1 site, or to set a "maximum coverage" for an adsorbate. The d
 
 ## Coverage dependent adsorption eneriges
+<a id=interactions></a>

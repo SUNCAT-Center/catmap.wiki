@@ -33,7 +33,7 @@ vm.min = 0 #minimum coverage
 vm.max = 1 #maximum coverage
 vm.plot(save='coverage.pdf')
 ```
-We use the same input file (energies.txt) and start with the same setup file (CO_oxidation.mkm) from [Tutorial 2](2 Creating a Microkinetic Model).
+We use the same input file (energies.txt) and start with the same setup file (CO_oxidation.mkm) from [Tutorial 2](2 Creating a Microkinetic Model). Note that each section assumes you are starting with the "fresh" CO_oxidation.mkm file from [Tutorial 2](2 Creating a Microkinetic Model).
 
 ## Multi-site adsorbates and maximum coverages
 <a id=multisite></a>
@@ -61,11 +61,30 @@ species_definitions['CO_s'] = {'n_sites':2}
 Now we can run the model and get the following coverages:
 
 <img src="5_multisite_coverage.png" style="width: 500px;"/>
+
 and rate:
 
 <img src="5_multisite_rate.png" style="width: 500px;"/>
 
+If we compare these to [Tutorial 2](2 Creating a Microkinetic Model) then we can see that the CO* coverage is suppressed and there is more O* in the bottom left of the plot. This is what we would expect to happen when we require an adsorbate to have an extra free site to adsorb.
 
+There is one thing worth noting about this approach. If coverage was defined as number of CO per number of surface sites we would expect the maximum CO coverage to be 0.5 since it occupies 2 sites. However, it is clear from the plot that the coverage goes to 1. That is because we have re-defined the number of "total sites" to be a factor of 2 less for CO. It is in principle possible to implement this approach in the other way, but it leads to convergence issues so this is preferred.
+
+### Maximum coverages
+
+There may also be circumstances where we wish to constrain certain adsorbates to have a maximum coverage. This can easily be achieved by adding the line:
+
+```python
+species_definitions['CO_s'] = {'max_coverage':0.5}
+```
+to CO_oxidation.mkm. However, when you run the submission script you will notice that after a lot of complaining CatMAP will give the following:
+
+```
+mapper_iteration_3: fail - no solution at 99 points.
+```
+This is the first time we have encountered a model that will not converge. Normally we would try to get convergence by increasing "max_bisections" or other parameters as discussed in [Tutorial 3](3 Refining a Microkinetic Model). However, in this case it is hopeless. This is probably because there is no solution within the bounds we have defined (which means they are not physical). This isn't too surprising since we just made the constraint up. We can still take a look at the points that did converge in coverages.pdf:
+
+<img src="5_maxcov_coverage.png" style="width: 500px;"/>
 
 ## Coverage dependent adsorption eneriges
 <a id=interactions></a>

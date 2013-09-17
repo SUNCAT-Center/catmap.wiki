@@ -88,4 +88,15 @@ python mkm_job.py
 ```
 which should give the usual kind of output. When it finishes you should see the following "production_rate.pdf" in the folder:
 
-<img src="4_production_rate.png" style="width: 350px;"/>
+<img src="4_production_rate.png" style="width: 400px;"/>
+
+As expected, the temperature dependence is much more drastic than the pressure dependence. In many cases it makes more sense to look at pressure dependence on a log scale. This is easily achieved by changing the descriptor names/ranges:
+
+```python
+descriptor_names= ['temperature','logPressure']
+descriptor_ranges = [[400,1000],[-8,3]]
+```
+
+Note that the "log" in this notation refers to a base 10 logarithm so that the plot produced is the same as before, but with pressure on a log scale. If we now run the submission script we get the following output:
+
+<img src="4_log_production_rate.png" style="width: 400px;"/>

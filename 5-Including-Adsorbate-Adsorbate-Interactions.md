@@ -86,5 +86,7 @@ This is the first time we have encountered a model that will not converge. Norma
 
 <img src="5_maxcov_coverage.png" style="width: 500px;"/>
 
+This is pretty consistent with what we might expect. The model converges everywhere that CO coverage is less than 0.5 in the unconstrained solution, but starts to break down when the constraint limits the CO coverage to less than what is found in the unconstrained solution. Although this approach does not really make physical sense here, there could be systems where it does. In these cases CatMAP should be able to find a valid solution. Note that the "max_coverage" only pertains to one adsorbate, and does not inhibit competitive adsorption (i.e. you could have CO coverage of 0.5 and O coverage of 0.5).
+
 ## Coverage dependent adsorption eneriges
 <a id=interactions></a>

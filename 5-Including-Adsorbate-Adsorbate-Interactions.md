@@ -128,6 +128,15 @@ and cross-interaction parameters:
 
 <img src="5_cross_interaction.png" style="width: 500px;"/>
 
+These equations look nasty at first site, but the form of **F** is usually simple enough that they aren't so intimidating. CatMAP also includes the ability to fit the self-interaction functions automatically, as discussed later.
+
+The cross interaction terms are very costly to calculate, since they require many DFT calculations (one per adsorbate per adsorbate, or N<sub>adsorbates</sub><sup>2</sup>). For this reason it is common to use some approximations. The most common approximations are:
+
+* geometric mean: &epsilon;<sub>ij</sub> = sqrt(abs(&epsilon;<sub>ii</sub>*&epsilon;<sub>jj</sub>))
+* arithmetic mean: &epsilon;<sub>ij</sub> = (&epsilon;<sub>ii</sub> + &epsilon;<sub>jj</sub>)/2
+* neglect: &epsilon;<sub>ij</sub> = 0
+
+
 
 * interaction_model (per model)
 * interaction_fitting_mode (per model)

@@ -96,6 +96,8 @@ A more powerful method for including adsorbate-adsorbate interactions is to allo
 ### Linear filter adsorption energy model
 In this model we assume that adsorption energies follow the following relationship:
 
-<img src="5_interaction_energy.png" style="width: 500px;"/>
+<img src="5_interaction_energy.png" style="width: 300px;"/>
 
-where E<sub>i</sub> is the [generalized formation energy](1 Generating an Input File#formation_energy) for species *i*, |&theta;|<sub>j</sub> is the total coverage of occupied sites for the site on which adsorbate *j* is adsorbed, and **F** is the "filter function" which is usually some smoothed piecewise linear function and will be discussed later. When computing the Jacobian matrix for the system we will also need the derivative of the 
+where E<sub>i</sub> is the [generalized formation energy](1 Generating an Input File#formation_energy) for species *i*, |&theta;|<sub>j</sub> is the total coverage of occupied sites for the site on which adsorbate *j* is adsorbed, and **F** is the "filter function" which is usually some smoothed piecewise linear function and will be discussed later. When computing the Jacobian matrix for the system we will also need the derivative of the energy with respect to coverages. This is given by:
+
+<img src="5_interaction_derivative.png" style="width: 200px;"/>

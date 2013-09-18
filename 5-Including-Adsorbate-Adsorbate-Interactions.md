@@ -116,7 +116,18 @@ The "linear", "piecewise_linear", and "smooth_piecewise_linear" are implemented 
 
 #### Interaction matrix
 
-The other key input for the "first order" interaction model is the "interaction matrix", &epsilon;<sub>ij</sub>. There are two types of terms in this matrix - "self interaction" terms (&epsilon;<sub>ii</sub>) and "cross interaction" terms (&epsilon;<sub>ij (i&ne;j)</sub>). As the name suggests the "self interaction" terms tell how much an adsorbate interacts with itself, while "cross interactions" tell how much it interacts with other adsorbates. The interaction matrix is symmetric (&epsilon<sub>ij</sub> = &epsilon;<sub>ji</sub>). The values for the matrix are determined by fitting to data, usually from DFT. Methods for fitting and inputting the values into CatMAP will be discussed later in this tutorial.
+The other key input for the "first order" interaction model is the "interaction matrix", &epsilon;<sub>ij</sub>. There are two types of terms in this matrix - "self interaction" terms (&epsilon;<sub>ii</sub>) and "cross interaction" terms (&epsilon;<sub>ij (i&ne;j)</sub>). As the name suggests the "self interaction" terms tell how much an adsorbate interacts with itself, while "cross interactions" tell how much it interacts with other adsorbates. The interaction matrix is symmetric (&epsilon;<sub>ij</sub> = &epsilon;<sub>ji</sub>). The values for the matrix are determined by fitting to data. If the differential binding energies are available at various coverages then the fitting is very straight-forward. However, in most cases density functional theory (DFT) will be used to calculate binding energies. Due to the discreet nature of coverages in DFT, it is impossible to calculate differential binding energies. Instead, average binding energies are calculated and used to obtain the interaction parameters. The definition of average binding energy is:
+
+<img src="5_E_avg.png" style="width: 500px;"/>
+
+from this we can solve for the self-interaction parameters:
+
+<img src="5_self_interaction.png" style="width: 500px;"/>
+
+and cross-interaction parameters:
+
+<img src="5_cross_interaction.png" style="width: 500px;"/>
+
 
 * interaction_model (per model)
 * interaction_fitting_mode (per model)

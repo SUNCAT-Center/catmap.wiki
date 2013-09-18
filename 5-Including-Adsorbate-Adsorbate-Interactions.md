@@ -91,13 +91,26 @@ This is pretty consistent with what we might expect. The model converges everywh
 
 ## Coverage dependent adsorption eneriges
 <a id=interactions></a>
-A more powerful method for including adsorbate-adsorbate interactions is to allow adsorption energies to depend on the coverages the adsorbates. This is still relatively crude compared to an explicit lattice method like kinetic Monte Carlo, but it should provide a good picture of the first-order effects of coverage . Of course there are many ways to parameterize such a model, but there is currently only one option implemented in CatMAP - the "linear filter adsorption energy" model. We will first introduce the model, then look at how to use it in CatMAP
+A more powerful method for including adsorbate-adsorbate interactions is to allow adsorption energies to depend on the coverages the adsorbates. This is still relatively crude compared to an explicit lattice method like kinetic Monte Carlo, but it should provide a good picture of the first-order effects of coverage . Of course there are many ways to parameterize such a model, but there is currently only one option implemented in CatMAP - the "first order adsorption energy" model. We will first introduce the model, then look at how to use it in CatMAP
 
-### Linear filter adsorption energy model
+### First order adsorption energy model
 In this model we assume that adsorption energies follow the following relationship:
 
 <img src="5_interaction_energy.png" style="width: 300px;"/>
 
-where E<sub>i</sub> is the [generalized formation energy](1 Generating an Input File#formation_energy) for species *i*, |&theta;|<sub>j</sub> is the total coverage of occupied sites for the site on which adsorbate *j* is adsorbed, and **F** is the "filter function" which is usually some smoothed piecewise linear function and will be discussed later. When computing the Jacobian matrix for the system we will also need the derivative of the energy with respect to coverages. This is given by:
+where E<sub>i</sub> is the [generalized formation energy](1 Generating an Input File#formation_energy) for species *i*, |&theta;|<sub>j</sub> is the total coverage of occupied sites for the site on which adsorbate *j* is adsorbed, &epsilon;<sub>ij</sub> is the "interaction matrix", and **F** is the "coverage response function" which is usually some smoothed piecewise linear function and will be discussed later. When computing the Jacobian matrix for the system we will also need the derivative of the energy with respect to coverages. This is given by:
 
 <img src="5_interaction_derivative.png" style="width: 200px;"/>
+
+The model is called "first order" since it includes only one term of coverage dependence, and this term is first order in the coverage (and **F**).
+
+We see that in order to calculate adsorption energies we need the function **F**, and the matrix &epsilon;<sub>ij</sub>. We will also end up needing the derivative of the function **F** w.r.t. |&theta;|<sub>j</sub> . These two quantities will be discussed below.
+
+#### Coverage response function
+
+The "coverage response function" determines how much the adsorption energy changes as a function of the total coverage at a site. This is necessary because adsorption energies often follow non-linear behavior as a function of coverage. Some examples of possible response functions are shown below:
+
+<img src="5_response_funcs.png" style="width: 500px;"/>
+
+
+#### Interaction matrix

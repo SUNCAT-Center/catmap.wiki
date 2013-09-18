@@ -91,7 +91,7 @@ This is pretty consistent with what we might expect. The model converges everywh
 
 ## Coverage dependent adsorption eneriges
 <a id=interactions></a>
-A more powerful method for including adsorbate-adsorbate interactions is to allow adsorption energies to depend on the coverages the adsorbates. This is still relatively crude compared to an explicit lattice method like kinetic Monte Carlo, but it should provide a good picture of the first-order effects of coverage . Of course there are many ways to parameterize such a model, but there is currently only one option implemented in CatMAP - the "first order adsorption energy" model. We will first introduce the model, then look at how to use it in CatMAP.
+A more powerful method for including adsorbate-adsorbate interactions is to allow adsorption energies to depend on the coverages the adsorbates. This is still relatively crude compared to an explicit lattice method like kinetic Monte Carlo, but it should provide a good picture of the first-order effects of coverage . Of course there are many ways to parameterize such a model, but there is currently only one option implemented in CatMAP - the "first order adsorption energy" model. We will first introduce the model, then look at how to use it in CatMAP, and finally show an example of how to apply it to the CO oxidation example.
 
 ### First order adsorption energy model
 In this model we assume that adsorption energies follow the following relationship:
@@ -124,25 +124,33 @@ from this we can solve for the self-interaction parameters:
 
 <img src="5_self_interaction.png" style="width: 500px;"/>
 
-and cross-interaction parameters:
-
-<img src="5_cross_interaction.png" style="width: 500px;"/>
-
 These equations look nasty at first site, but the form of **F** is usually simple enough that they aren't so intimidating. CatMAP also includes the ability to fit the self-interaction functions automatically, as discussed later.
 
-The cross interaction terms are very costly to calculate, since they require many DFT calculations (one per adsorbate per adsorbate, or N<sub>adsorbates</sub><sup>2</sup>). For this reason it is common to use some approximations. The most common approximations are:
+The cross interaction terms are very costly to calculate, since they require many DFT calculations (two per adsorbate per adsorbate, or N<sub>adsorbates</sub><sup>2</sup>). For this reason it is common to use some approximations. The most common approximations are:
 
+<a id=cross_interaction_mode></a>
 * geometric mean: &epsilon;<sub>ij</sub> = sqrt(abs(&epsilon;<sub>ii</sub>*&epsilon;<sub>jj</sub>))
 * arithmetic mean: &epsilon;<sub>ij</sub> = (&epsilon;<sub>ii</sub> + &epsilon;<sub>jj</sub>)/2
 * neglect: &epsilon;<sub>ij</sub> = 0
 
+### Implementation in CatMAP
 
+#### Relevant Attributes
+The implementation of the first order interaction model relies on the following attributes of the reaction model:
 
-* interaction_model (per model)
-* interaction_fitting_mode (per model)
-* interaction_response_function (per site)
-* interaction_response_parameters (per site)
-* self_interaction_parameters (per adsorbate)
-* cross_interaction_parameters (per adsorbate)
-* max_interaction_parameter (per adsorbate)
-* cross_interaction_mode (per model)
+* interaction_model: Determines which model to use. Currently can be 'ideal' (default) or 'first order' 
+* interaction_response_function: The function **F** from above. Can be 'linear', 'piecewise_linear', or 'smooth_piecewise_linear'. Can also be a callable function which takes the total coverage of a site as its first argument and the "interaction_response_parameters" dictionary as a **kwargs argument. Must return the value and derivative of the function at the specified total coverage.
+* interaction_response_parameters: This is a dictionary of argument names/values to be used in the "interaction_response_function". The "interaction_response_parameters" can be specified as an attribute of the ReactionModel (use the same parameters for all sites) or as a key/value in the "species_definitions" dictionary for different sites (use different parameters for different sites).
+* self_interaction_parameters: These are the self interaction parameters for a given adsorbate. They should be specified as a key/value in the species definition entry for the adsorbate. The key should be "self_interaction_parameters" and the value should be a list of the same length as "surface_names". The parameters should be entered for each surface in the same order that the surfaces appear in "surface_names". If an interaction parameter is not available for a surface then None should be entered. If the parameters are going to be obtained by fitting to raw data then they do not need to be explicitly specified.
+* cross_interaction_parameters: Cross-interaction parameters can be input as a key/value pair in the species_definitions entry for one of the two adsorbates. The key should be "cross_interaction_parameters" and the value should be a dictionary where the key is the other adsorbate of the cross interaction pair and the value is a list of the same length as "surface names" where the parameters are input similar to the "self_interaction_parameters". The following is an example of how this might appear in the setup file for neglecting CO-O cross interactions on Pt, Pd, and Rh:
+```python
+...
+surface_names = ['Pt','Pd','Rh']
+species_definitions['CO_s'] = {'cross_interaction_parameters':{'O_s':[0,0,0]}}
+```
+Explicitly specifying cross interaction parameters is optional. Any parameters that are not explicitly specified will be estimated as specified by "cross_interaction_mode".
+* max_self_interaction: Practically it is sometimes found that the self interaction parameter should not be larger than some cutoff. This can be specified by setting the "max_self_interaction" key in the species_definitions dictionary for the adsorbate to either the numerical value or a name of one of the "surface_names" to automatically bound the interaction parameter at the value for that surface. The attribute can also be added directly to the ReactionModel in order to bound all self interaction parameters (for this, especially, using a "surface name" as a bound is recommended).
+* cross_interaction_mode: The cross interaction mode tells CatMAP how to approximate cross interaction parameters that are not specified explicitly. The values can be: 'geometric_mean' (default), 'arithmetic_mean' or 'neglect' as described [above](#cross_interaction_mode).
+* interaction_fitting_mode: Determines how to construct fits to raw data. Can be None (default), 'average_self'. None implies that CatMAP should not try to automatically do any fitting because the parameters are explicitly specified. Using "average_self" will fit the self interaction parameters assuming that there is coverage-dependent average adsorption energies in the input file.
+
+#### Using CatMAP to fit self interactions

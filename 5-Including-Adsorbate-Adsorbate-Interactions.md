@@ -136,9 +136,10 @@ The cross interaction terms are very costly to calculate, since they require man
 
 In CatMAP the cross interaction terms are between adsorbate-adsorbate and adsorbate-transition_states. This means that the interaction matrix is actually (N<sub>adsorbate</sub>+N<sub>transition-state</sub>)<sup>2</sup>. Both self and cross interactions between transition states are neglected since by definition their coverage will always be negligible. However, cross interactions between adsorbates and transition-states is not negligible. Since we don't have any self-interaction parameters for transition-states, we need some method of estimating them. This can be done by:
 
-* transition-state scaling: transition-state scaling is used to estimate the cross parameters so that the transition-state scaling relation holds (best if available)
+* transition-state scaling: transition-state scaling is used to estimate the cross parameters so that the transition-state scaling relation holds (best approximation if available)
 * initial state: use the cross interaction parameters corresponding to the initial state (forward barrier is static)
 * final state: use the cross interaction parameters corresponding to the final state (reverse barrier is static)
+* intermediate state: use some weighted average of the initial and final state interactions (usually 0.5).
 * neglect: assume to be 0 (all barriers decrease)
 
 ### Implementation in CatMAP
@@ -160,7 +161,7 @@ species_definitions['CO_s'] = {'cross_interaction_parameters':{'O_s':[0,0,0]}}
 Explicitly specifying cross interaction parameters is optional. Any parameters that are not explicitly specified will be estimated as specified by "cross_interaction_mode".
 * max_self_interaction: Practically it is sometimes found that the self interaction parameter should not be larger than some cutoff. This can be specified by setting the "max_self_interaction" key in the species_definitions dictionary for the adsorbate to either the numerical value or a name of one of the "surface_names" to automatically bound the interaction parameter at the value for that surface. The attribute can also be added directly to the ReactionModel in order to bound all self interaction parameters (for this, especially, using a "surface name" as a bound is recommended).
 * cross_interaction_mode: The cross interaction mode tells CatMAP how to approximate cross interaction parameters that are not specified explicitly. The values can be: 'geometric_mean' (default), 'arithmetic_mean' or 'neglect' as described [above](#cross_interaction_mode).
-* transition_state_cross_interaction_mode: Similar to "cross_interaction_mode" but for transition-states. Can be 'transition_state_scaling', 'initial_state', 'final_state', or 'neglect' as described [above](#cross_interaction_mode).
+* transition_state_cross_interaction_mode: Similar to "cross_interaction_mode" but for transition-states. Can be 'transition_state_scaling', 'initial_state', 'final_state', 'intermediate_state', or 'neglect' as described [above](#cross_interaction_mode). Using 'intermediate_state' will assume a weight of 0.5.
 * interaction_fitting_mode: Determines how to construct fits to raw data. Can be None (default), 'average_self'. None implies that CatMAP should not try to automatically do any fitting because the parameters are explicitly specified. Using "average_self" will fit the self interaction parameters assuming that there is coverage-dependent average adsorption energies in the input file.
 
 #### Using CatMAP to fit self interactions

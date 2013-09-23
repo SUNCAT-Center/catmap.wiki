@@ -155,10 +155,11 @@ The implementation relies on the following attributes of the reaction model:
 ```python
 ...
 surface_names = ['Pt','Pd','Rh']
+...
 species_definitions['CO_s'] = {'cross_interaction_parameters':{'O_s':[0,0,0]}}
 ..
 ```
-Explicitly specifying cross interaction parameters is optional. Any parameters that are not explicitly specified will be estimated as specified by "cross_interaction_mode".
+Explicitly specifying cross interaction parameters is optional. Any parameters that are not explicitly specified will be estimated as specified by "cross_interaction_mode". Note that one parameter must be specified for each surface, and None can be used if a value is unknown. The "surface_names" in the example above is the same "surface_names" which defines the surfaces in the entire model, and thus should only be defined once.
 * max_self_interaction: Practically it is sometimes found that the self interaction parameter should not be larger than some cutoff. This can be specified by setting the "max_self_interaction" key in the species_definitions dictionary for the adsorbate to either the numerical value or a name of one of the "surface_names" to automatically bound the interaction parameter at the value for that surface. The attribute can also be added directly to the ReactionModel in order to bound all self interaction parameters (for this, especially, using a "surface name" as a bound is recommended).
 * cross_interaction_mode: The cross interaction mode tells CatMAP how to approximate cross interaction parameters that are not specified explicitly. The values can be: 'geometric_mean' (default), 'arithmetic_mean' or 'neglect' as described [above](#cross_interaction_mode).
 * transition_state_cross_interaction_mode: Similar to "cross_interaction_mode" but for transition-states. Can be 'transition_state_scaling', 'initial_state', 'final_state', 'intermediate_state', or 'neglect' as described [above](#cross_interaction_mode). Using 'intermediate_state' will assume a weight of 0.5.

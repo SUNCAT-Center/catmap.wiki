@@ -144,6 +144,8 @@ In CatMAP the cross interaction terms are between adsorbate-adsorbate and adsorb
 
 ### Implementation in CatMAP
 
+The implementation of adsorbate-interactions requires modifications at many levels of CatMAP - specifically, the solver, scaler, and parser have been modified for the first order interaction model. However, the place that the "interactions" fit most logically into the design of CatMAP is in the "thermodynamics" since technically this is a modification of the assumption of non-interacting adsorbates. For this reason, most of the implementation has been abstracted into a class which is in the thermodynamics directory. If you are not developing then this is not a concern, but just be aware that in order to use the "first order" interaction model (or others in the future) you need to ensure that the parser, scaler, and solver are compatible. Currently the default parser (TableParser), scaler (GeneralizedLinearScaler), and solver (SteadyStateSolver) are the only ones compatible with interaction models.
+
 #### Relevant Attributes
 The implementation relies on the following attributes of the reaction model:
 
@@ -177,6 +179,8 @@ The order of adsorbates does not matter since the interaction matrix is symmetri
 * interaction_fitting_mode: Determines how to construct fits to raw data. Can be None (default), 'average_self'. None implies that CatMAP should not try to automatically do any fitting because the parameters are explicitly specified. Using "average_self" will fit the self interaction parameters assuming that there are coverage-dependent average adsorption energies in the input file.
 
 In addition, the interaction matrix can be included as an output for error-checking (this is recommended since the interaction model is still relatively new). Simply include "interaction_matrix" in the "output_variables" and analyze the output as described in [Tutorial 2](2 Creating a Microkinetic model).
+
+### CO Oxidation Example
 
 #### Using CatMAP to fit self interactions
 

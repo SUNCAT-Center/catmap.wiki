@@ -176,4 +176,6 @@ The order of adsorbates does not matter since the interaction matrix is symmetri
 * interaction_strength: All interaction parameters will be multiplied by this. Should be floatable. Defaults to 1. Useful for getting model to converge.
 * interaction_fitting_mode: Determines how to construct fits to raw data. Can be None (default), 'average_self'. None implies that CatMAP should not try to automatically do any fitting because the parameters are explicitly specified. Using "average_self" will fit the self interaction parameters assuming that there are coverage-dependent average adsorption energies in the input file.
 
+In addition, the interaction matrix can be included as an output for error-checking (this is recommended since the interaction model is still relatively new). Simply include "interaction_matrix" in the "output_variables" and analyze the output as described in [Tutorial 2](2 Creating a Microkinetic model).
+
 #### Using CatMAP to fit self interactions

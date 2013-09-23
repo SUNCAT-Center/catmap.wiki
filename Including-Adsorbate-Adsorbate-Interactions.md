@@ -180,7 +180,7 @@ The order of adsorbates does not matter since the interaction matrix is symmetri
 
 In addition, the interaction matrix can be included as an output for error-checking (this is recommended since the interaction model is still relatively new). Simply include "interaction_matrix" in the "output_variables" and analyze the output as described in [Tutorial 2](2 Creating a Microkinetic model).
 
-### CO Oxidation Example
+### CO Oxidation Example (in progress)
 
 #### Using CatMAP to fit self interactions
 

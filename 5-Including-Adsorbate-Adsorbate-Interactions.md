@@ -167,7 +167,7 @@ Explicitly specifying cross interaction parameters is optional. Any parameters t
 ```python
 interaction_scaling_constraint_dict['O_s&CO_s'] = [None,0,None]
 ```
-Defining the constraint for 'CO_s&O_s' would be equivalent. See [Tutorial 2](2 Generating a Microkinetic model) for a refresher on the syntax of constraint definitions.
+Defining the constraint for 'CO_s&O_s' would be equivalent. See [Tutorial 2](2 Creating a Microkinetic model) for a refresher on the syntax of constraint definitions.
 * interaction_strength: All interaction parameters will be multiplied by this. Should be floatable. Defaults to 1. Useful for getting model to converge.
 * interaction_fitting_mode: Determines how to construct fits to raw data. Can be None (default), 'average_self'. None implies that CatMAP should not try to automatically do any fitting because the parameters are explicitly specified. Using "average_self" will fit the self interaction parameters assuming that there is coverage-dependent average adsorption energies in the input file.
 

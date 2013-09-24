@@ -180,11 +180,52 @@ The order of adsorbates does not matter since the interaction matrix is symmetri
 
 In addition, the interaction matrix can be included as an output for error-checking (this is recommended since the interaction model is still relatively new). Simply include "interaction_matrix" in the "output_variables" and analyze the output as described in [Tutorial 2](2 Creating a Microkinetic model).
 
-### CO Oxidation Example (in progress)
+### CO Oxidation Example
+
+#### Including coverage-dependent interactions
+
+First, lets assume that we already know the self-interaction parameters and want to include coverage dependent adsorbate interactions on top of the model discussed in [Tutorial 2](2 Creating a Microkinetic Model). In order to do this we need to add the following to the CO_oxidation.mkm setup file:
+
+```python
+adsorbate_interaction_model = 'first_order' #use "first order" interaction model
+interaction_response_function = 'smooth_piecewise_linear' #use "smooth piecewise linear" interactions
+species_definitions['s']['interaction_response_parameters'] = {'cutoff':0.25,'smoothing':0.01}
+#input the interaction paramters
+#surface_names = ['Pt', 'Ag', 'Cu','Rh','Pd','Au','Ru','Ni'] #surface order reminder
+species_definitions['CO_s'] = {'self_interaction_parameter':[3.248, 0.965, 3.289, 3.209, 3.68, None, None, None]} 
+species_definitions['O_s'] = {'self_interaction_parameter':[3.405, 5.252, 6.396, 2.708, 3.87, None, None, None]} 
+max_self_interaction = 'Pd' #self interaction parameters cannot be higher than the parameter for Pd
+transition_state_cross_interaction_mode = 'transition_state_scaling' #use TS scaling for TS interaction
+cross_interaction_mode = 'geometric_mean' #use geometric mean for cross parameters
+```
+
+If we use the same submission script as before we should get the following outputs for coverage and rate:
+
+<img src="5_self_interaction_coverage.png" style="width: 500px;"/>
+
+<img src="5_self_interaction_rate.png" style="width: 500px;"/>
+
+We can see that the coverages change much more gradually, as expected. The rate volcano is a little worrying since it now predicts Pt and Pd to be some of the worst catalysts. However, we recall that the reaction mechanism here is very simplistic, and that we are only looking at the (111) surfaces. A more realistic analysis would reveal that Pt and Pd are still the optimal catalysts, as shown by [Grabow et. al.](http://link.springer.com/article/10.1007/s11244-010-9455-2).
+
+#### Including scaled cross interactions
+In the previous section we used the "geometric mean" approximation to get the cross-interaction terms from the self-interaction terms. While this is a good first approximation, it is sometimes not sufficiently accurate. In order to account for this it is possible to also include some cross-interaction terms as scaled parameters. For a very unphysical example, we will neglect cross-interactions between adsorbed O and CO, and between adsorbed CO and the O-O transition-state. This can be done by adding the following to the species definition for adsorbed CO:
+
+```python
+species_definitions['CO_s'] = {'self_interaction_parameter':[3.248, 0.965, 3.289, 3.209, 3.68, None, None, None],
+                    'cross_interaction_parameters':{'O_s':[0,0,0,0,0,0,0,0],'O-O_s':[0,0,0,0,0,0,0,0]}}
+```
+
+We note that the cross interactions could have equivalently been defined in the species definitions for adsorbed O and the O-O transition-states (where CO_s would be the key of the cross_interaction_parameters dictionary) but it is easier to group them both into the CO_s definition. If we now run the submission script we get the following outputs:
+
+<img src="5_cross_interaction_coverage.png" style="width: 500px;"/>
+
+<img src="5_cross_interaction_rate.png" style="width: 500px;"/>
+
+These results are not physical because there is no reason to expect that CO does not interact with O or O-O, but they do illustrate the syntax for specifying arbitrary cross interaction parameters. Note that the vector of 0's here is the same length as the number of surfaces. Much like the self interaction parameters, the values of these cross interactions must be in the same order as the order of the surface names, with any unknown parameters given as None.
 
 #### Using CatMAP to fit self interactions
 
-In the case that you are starting with a set of raw data that is coverage dependent, it is very convenient to have the interaction matrix automatically fit to this raw data to avoid typos and round off error in the interaction parameters. CatMAP is capable of automatically constructing this fit for the self-interaction parameters of the "first order" model described above. Fitting the second order parameters is more complicated, and should be done manually. In order to create the automatic fit it is necessary to have the energies as a function of coverage. For example, we can use the following input file with some soon to be published data for coverage dependent O and CO adsorption, along with transition-state energies from previous examples. Note that there is now a new "coverage" column:
+In many cases the interaction parameters will not be available and they must be determined from some set of coverage dependent raw data. In this situation it is very convenient to have the interaction matrix automatically fit to this raw data to avoid typos and round off error in the interaction parameters. CatMAP is capable of automatically constructing this fit for the self-interaction parameters of the "first order" model described above. Fitting the second order parameters is more complicated, and should be done manually. In order to create the automatic fit it is necessary to have the energies as a function of coverage. For example, we can use the following input file with some soon to be published data for coverage dependent O and CO adsorption, along with transition-state energies from previous examples. Note that there is now a new "coverage" column:
 ```
 surface_name|   site_name|  species_name|   coverage|   formation_energy|   bulk_structure| frequencies|other_parameters|   reference
 None|   gas|CO2|0|  2.46|   None|   [1333,2349,667,667]|[]| "NIST"
@@ -240,3 +281,7 @@ Cu| 111|O-O|0.25|   4.74|   fcc|[]| []| Falsig et al (2012)
 Ag| 111|O-O|0.25|   5.98|   fcc|[]| []| Falsig et al (2012)
 Au| 111|O-O|0.25|   7.22|   fcc|[]| []| Falsig et al (2012)
 ```
+Naturally the transition-states only need to be computed at a single coverage, since they do not have self interaction parameters. It is also worth noting that even if not all metals have coverage dependent data, they can still be included in the analysis (their interaction parameters will be estimated from scaling).
+
+You can find the above data table as coverage_energies.txt in the folder for this tutorial. If you make the following changes to CO_oxidation.mkm then the parameters will be determined automatically:
+

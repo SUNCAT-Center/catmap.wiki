@@ -7,7 +7,7 @@ We will continue with the CO oxidation example to avoid having to create complet
 * [Multi-site adsorbates and maximum coverages](#multisite)
 * [Coverage dependent adsorption energies](#interactions)
 
-For both sections we will use a submission script (mkm_job.py) similar to [Tutorial 4](4 Using Thermodynamic Descriptors):
+For both sections we will use a submission script (mkm_job.py) similar to the one in the [thermodynamic descriptors](Using Thermodynamic Descriptors) tutorial:
 
 ```python
 from catmap import ReactionModel

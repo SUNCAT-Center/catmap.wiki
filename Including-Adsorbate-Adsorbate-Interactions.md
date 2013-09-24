@@ -201,9 +201,9 @@ cross_interaction_mode = 'geometric_mean' #use geometric mean for cross paramete
 
 If we use the same submission script as before we should get the following outputs for coverage and rate:
 
-<img src="5_self_interaction_coverage.png" style="width: 500px;"/>
+<img src="5_self_interactions_coverage.png" style="width: 500px;"/>
 
-<img src="5_self_interaction_rate.png" style="width: 500px;"/>
+<img src="5_self_interactions_rate.png" style="width: 500px;"/>
 
 We can see that the coverages change much more gradually, as expected. The rate volcano is a little worrying since it now predicts Pt and Pd to be some of the worst catalysts. However, we recall that the reaction mechanism here is very simplistic, and that we are only looking at the (111) surfaces. A more realistic analysis would reveal that Pt and Pd are still the optimal catalysts, as shown by [Grabow et. al.](http://link.springer.com/article/10.1007/s11244-010-9455-2).
 
@@ -217,9 +217,9 @@ species_definitions['CO_s'] = {'self_interaction_parameter':[3.248, 0.965, 3.289
 
 We note that the cross interactions could have equivalently been defined in the species definitions for adsorbed O and the O-O transition-states (where CO_s would be the key of the cross_interaction_parameters dictionary) but it is easier to group them both into the CO_s definition. If we now run the submission script we get the following outputs:
 
-<img src="5_cross_interaction_coverage.png" style="width: 500px;"/>
+<img src="5_cross_interactions_coverage.png" style="width: 500px;"/>
 
-<img src="5_cross_interaction_rate.png" style="width: 500px;"/>
+<img src="5_cross_interactions_rate.png" style="width: 500px;"/>
 
 These results are not physical because there is no reason to expect that CO does not interact with O or O-O, but they do illustrate the syntax for specifying arbitrary cross interaction parameters. Note that the vector of 0's here is the same length as the number of surfaces. Much like the self interaction parameters, the values of these cross interactions must be in the same order as the order of the surface names, with any unknown parameters given as None.
 

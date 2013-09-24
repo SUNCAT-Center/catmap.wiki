@@ -227,61 +227,67 @@ These results are not physical because there is no reason to expect that CO does
 
 In many cases the interaction parameters will not be available and they must be determined from some set of coverage dependent raw data. In this situation it is very convenient to have the interaction matrix automatically fit to this raw data to avoid typos and round off error in the interaction parameters. CatMAP is capable of automatically constructing this fit for the self-interaction parameters of the "first order" model described above. Fitting the second order parameters is more complicated, and should be done manually. In order to create the automatic fit it is necessary to have the energies as a function of coverage. For example, we can use the following input file with some soon to be published data for coverage dependent O and CO adsorption, along with transition-state energies from previous examples. Note that there is now a new "coverage" column:
 ```
-surface_name|   site_name|  species_name|   coverage|   formation_energy|   bulk_structure| frequencies|other_parameters|   reference
-None|   gas|CO2|0|  2.46|   None|   [1333,2349,667,667]|[]| "NIST"
-None|   gas|CO| 0|  2.77|   None|   [2170]| []| "Energy Environ. Sci., 3, 1311-1315 (2010)"^M
-None|   gas|O2| 0|  5.42|   None|   [1580]| []| NIST^M
-Rh| 111|O|  0.25|   0.54|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Pt| 111|O|  0.25|   1.62|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Pd| 111|O|  0.25|   1.55|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Cu| 111|O|  0.25|   1.08|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Ag| 111|O|  0.25|   2.04|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Au| 111|O|  0.25|   2.75|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Rh| 111|O|  0.50|   0.76|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Pt| 111|O|  0.50|   1.9|fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Pd| 111|O|  0.50|   1.88|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Cu| 111|O|  0.50|   1.755|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Ag| 111|O|  0.50|   2.585|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Au| 111|O|  0.50|   3.065|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Rh| 111|O|  0.75|   1.043|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Pt| 111|O|  0.75|   2.243|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Pd| 111|O|  0.75|   2.237|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Cu| 111|O|  0.75|   2.423|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Ag| 111|O|  0.75|   3.147|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Au| 111|O|  0.75|   3.5|fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Rh| 111|O|  1.00|   1.31|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Pt| 111|O|  1.00|   2.592|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Pd| 111|O|  1.00|   2.665|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Cu| 111|O|  1.00|   2.925|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Ag| 111|O|  1.00|   3.55|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Au| 111|O|  1.00|   3.797|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Rh| 111|CO| 0.25|   1.25|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Pt| 111|CO| 0.25|   1.49|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Pd| 111|CO| 0.25|   1.3|fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Cu| 111|CO| 0.25|   2.53|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Ag| 111|CO| 0.25|   2.96|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Rh| 111|CO| 0.50|   1.58|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Pt| 111|CO| 0.50|   1.915|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Ag| 111|CO| 0.50|   3.07|   fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Rh| 111|CO| 1.00|   2.193|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Pt| 111|CO| 1.00|   2.473|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Pd| 111|CO| 1.00|   2.335|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Cu| 111|CO| 1.00|   3.455|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Ag| 111|CO| 1.00|   3.247|  fcc|[]| []| Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
-Rh| 111|O-CO|   0.25|   3.1|fcc|[]| []| "Angew. Chem. Int. Ed., 47, 4835 (2008)"
-Pt| 111|O-CO|   0.25|   4.04|   fcc|[]| []| "Angew. Chem. Int. Ed., 47, 4835 (2008)"
-Pd| 111|O-CO|   0.25|   4.2|fcc|[]| []| "Angew. Chem. Int. Ed., 47, 4835 (2008)"
-Cu| 111|O-CO|   0.25|   4.18|   fcc|[]| []| "Angew. Chem. Int. Ed., 47, 4835 (2008)"
-Ag| 111|O-CO|   0.25|   5.05|   fcc|[]| []| "Angew. Chem. Int. Ed., 47, 4835 (2008)"
-Au| 111|O-CO|   0.25|   5.74|   fcc|[]| []| "Angew. Chem. Int. Ed., 47, 4835 (2008)"
-Rh| 111|O-O|0.25|   3.79|   fcc|[]| []| Falsig et al (2012)
-Pt| 111|O-O|0.25|   5.35|   fcc|[]| []| Falsig et al (2012)
-Pd| 111|O-O|0.25|   5.34|   fcc|[]| []| Falsig et al (2012)
-Cu| 111|O-O|0.25|   4.74|   fcc|[]| []| Falsig et al (2012)
-Ag| 111|O-O|0.25|   5.98|   fcc|[]| []| Falsig et al (2012)
-Au| 111|O-O|0.25|   7.22|   fcc|[]| []| Falsig et al (2012)
+surface_name    site_name   species_name    coverage    formation_energy    bulk_structure  frequencies other_parameters    reference
+None    gas CO2 0   2.46    None    [1333,2349,667,667] []  "NIST"
+None    gas CO  0   2.77    None    [2170]  []  "Energy Environ. Sci., 3, 1311-1315 (2010)"^M
+None    gas O2  0   5.42    None    [1580]  []  NIST^M
+Rh  111 O   0.25    0.54    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Pt  111 O   0.25    1.62    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Pd  111 O   0.25    1.55    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Cu  111 O   0.25    1.08    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Ag  111 O   0.25    2.04    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Au  111 O   0.25    2.75    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Rh  111 O   0.50    0.76    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Pt  111 O   0.50    1.9 fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Pd  111 O   0.50    1.88    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Cu  111 O   0.50    1.755   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Ag  111 O   0.50    2.585   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Au  111 O   0.50    3.065   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Rh  111 O   0.75    1.043   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Pt  111 O   0.75    2.243   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Pd  111 O   0.75    2.237   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Cu  111 O   0.75    2.423   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Ag  111 O   0.75    3.147   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Au  111 O   0.75    3.5 fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Rh  111 O   1.00    1.31    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Pt  111 O   1.00    2.592   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Pd  111 O   1.00    2.665   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Cu  111 O   1.00    2.925   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Ag  111 O   1.00    3.55    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Au  111 O   1.00    3.797   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Rh  111 CO  0.25    1.25    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Pt  111 CO  0.25    1.49    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Pd  111 CO  0.25    1.3 fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Cu  111 CO  0.25    2.53    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Ag  111 CO  0.25    2.96    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Rh  111 CO  0.50    1.58    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Pt  111 CO  0.50    1.915   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Ag  111 CO  0.50    3.07    fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Rh  111 CO  1.00    2.193   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Pt  111 CO  1.00    2.473   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Pd  111 CO  1.00    2.335   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Cu  111 CO  1.00    3.455   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Ag  111 CO  1.00    3.247   fcc []  []  Khan et. al. Parameterization of an interaction model for adsorbate-adsorbate interactions
+Rh  111 O-CO    0.25    3.1 fcc []  []  "Angew. Chem. Int. Ed., 47, 4835 (2008)"
+Pt  111 O-CO    0.25    4.04    fcc []  []  "Angew. Chem. Int. Ed., 47, 4835 (2008)"
+Pd  111 O-CO    0.25    4.2 fcc []  []  "Angew. Chem. Int. Ed., 47, 4835 (2008)"
+Cu  111 O-CO    0.25    4.18    fcc []  []  "Angew. Chem. Int. Ed., 47, 4835 (2008)"
+Ag  111 O-CO    0.25    5.05    fcc []  []  "Angew. Chem. Int. Ed., 47, 4835 (2008)"
+Au  111 O-CO    0.25    5.74    fcc []  []  "Angew. Chem. Int. Ed., 47, 4835 (2008)"
+Rh  111 O-O 0.25    3.79    fcc []  []  Falsig et al (2012)
+Pt  111 O-O 0.25    5.35    fcc []  []  Falsig et al (2012)
+Pd  111 O-O 0.25    5.34    fcc []  []  Falsig et al (2012)
+Cu  111 O-O 0.25    4.74    fcc []  []  Falsig et al (2012)
+Ag  111 O-O 0.25    5.98    fcc []  []  Falsig et al (2012)
+Au  111 O-O 0.25    7.22    fcc []  []  Falsig et al (2012)
 ```
 Naturally the transition-states only need to be computed at a single coverage, since they do not have self interaction parameters. It is also worth noting that even if not all metals have coverage dependent data, they can still be included in the analysis (their interaction parameters will be estimated from scaling).
 
 You can find the above data table as coverage_energies.txt in the folder for this tutorial. If you make the following changes to CO_oxidation.mkm then the parameters will be determined automatically:
+```python
+input_file = 'coverage_energies.txt'
+interaction_fitting_mode = 'average_self'
+```
+The "average_self" fitting mode refers to the fact that the energies in the input file are average adsorption energies, and that only the self interaction parameters will be fit. The only other option is "differential_self" which assumes that the inputs are differential adsorption energies and fits self interaction parameters.
 
+Now, if you run mkm_job.py then you will get the same output as when the self interaction parameters were input manually (because the parameters were pre-determined by this procedure). If you want to view the parameters then you can do so by looking at the "self_interaction_parameter_dict" in the CO_oxidation.log. You should notice that they match the parameters that were input manually earlier. The advantage of the automatic fitting procedure is that any changes in the "interaction response function" will automatically be compensated for in the fit (i.e. if the smoothing value is decreased, cutoff is changed, etc.). It also makes it easier to generalize the model to inputs coming from different calculation methods, functionals, etc.

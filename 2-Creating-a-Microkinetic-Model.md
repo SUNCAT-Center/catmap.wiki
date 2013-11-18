@@ -380,7 +380,7 @@ vm.plot(save='pretty_production_rate.pdf')
 <a id="CO2rate"></a>
 <img src="2_pretty_production_rate.png" alt="Production rate volcano" style="width: 350px;"/>
 
-Ok, so its still not publishable, but its better. For more details on how to control the finer details of these plots see [4 - Advanced Features and Analysis](4 Advanced Features and Analysis).
+Ok, so its still not publishable, but its better. There are ways to control the finer details of the plots, but that will come in a later tutorial.
 
 One more thing we might be interested in is the coverages of various intermediates. This can also be plotted with the VectorMap (since coverages are output as a 1-dimensional "vector"). However, we are going to want to make a few changes to the settings:
 

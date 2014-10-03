@@ -4,13 +4,15 @@ The simplest approach to post-processing is to convert the CatMAP output into a 
 
 First, lets take a look at how output is stored natively by CatMAP. Create a script with the following commands in the tutorial 3 directory:
 
-```from catmap.model import ReactionModel
+```python
+from catmap.model import ReactionModel
 
 model = ReactionModel(setup_file='CO_oxidation.log')```
 
 which reads the model (along with outputs) into the script. The model, after its run, will have "map" attributes for each output variable. The map is a python list structured like:
 
-```[
+```python
+[
 [[x_0,y_0],[out_0_0, out_0_1, ... , out_0_n]],
 [[x_1,y_1],[out_1_0, out_1_1, ... , out_1_n]],
 ...,
@@ -18,12 +20,14 @@ which reads the model (along with outputs) into the script. The model, after its
 ]```
 where x and y represent descriptor values, and out_i_j represents the output vector at each point. For example, the coverage map on the CO oxidation model. Add the following to the script:
 
-```for pt, cvgs in model.coverage_map:
+```python
+for pt, cvgs in model.coverage_map:
     print 'descriptors:', pt
     print 'coverages', cvgs```
 
 If you run this you will get a bunch of numbers like:
-```descriptors [1.9289202008928572, 2.232142857142857]
+```python
+descriptors [1.9289202008928572, 2.232142857142857]
 coverages [mpf('2.2800190488939763e-5'), mpf('0.020278026143493406'), mpf('2.2031908471388691e-7'), mpf('1.4713059814195941e-5'), mpf('0.18181715627634512')]
 descriptors [0.1428571428571428, 2.553571428571429]
 coverages [mpf('2.7893704760253176e-27'), mpf('0.050000000000000003'), mpf('2.8850535476689032e-25'), mpf('1.4466885932549904e-12'), mpf('0.94999999999855326')]
@@ -35,7 +39,8 @@ coverages [mpf('6.4052886383458481e-12'), mpf('0.024816133631270126'), mpf('3.47
 
 You should note that the coverages are "mpf" objects, which indicates that they are multiple precision. You probably also don't know which intermediate each coverage corresponds to. Try the following:
 
-```labels = model.output_labels['coverage']
+```python
+labels = model.output_labels['coverage']
 for pt,cvg in model.coverage_map:
     print 'descriptors',pt
     print 'intermediates',labels
@@ -43,7 +48,8 @@ for pt,cvg in model.coverage_map:
 
 which gives the slightly more readable output:
 
-```descriptors [1.9289202008928572, 2.232142857142857]
+```python
+descriptors [1.9289202008928572, 2.232142857142857]
 intermediates ('CO_s', 'O_s', 'CO_t', 'O2_t', 'O_t')
 coverages [2.2800190488939762e-05, 0.020278026143493406, 2.203190847138869e-07, 1.471305981419594e-05, 0.1818171562763451]
 descriptors [0.1428571428571428, 2.553571428571429]
@@ -59,7 +65,8 @@ coverages [6.405288638345848e-12, 0.024816133631270124, 3.477726129600161e-13, 6
 
 Based on this, you can probably see how to create a text table containing coverage outputs. All the other outputs follow the same basic format; however, there are a few tricky situations when looking at other outputs. For example, the "labels" for reaction-specific quantities (rates, rate constants, etc.) are actually lists which need to be flattened into strings. Even more difficult are "matrix" outputs like rate control, where the output is a list of lists rather than a single list. To make life easier I have created the following script which should create a tab-separated text table from any output (.log) file created by CatMAP. Just place this script into the output directory, and run it with the name of the output of interest as its first argument.
 
-```from catmap.model import ReactionModel
+```python
+from catmap.model import ReactionModel
 import sys
 
 output_variable = sys.argv[1]

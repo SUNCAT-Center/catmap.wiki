@@ -126,3 +126,5 @@ f = open(output_variable+'_table.txt','w')
 f.write(table)
 f.close()
 ```
+
+This should give you the ability to import CatMAP output into pretty much any other analysis or plotting program. However, if you are a matplotlib loyalist you may want to try to edit the figure objects directly, or perhaps even exploit the plotting capabilities of CatMAP to plot some "map" other than those created by CatMAP. For example, lets say that for whatever reason we wanted to plot the coverage of CO* times the rate of CO<sub>2</sub> formation.

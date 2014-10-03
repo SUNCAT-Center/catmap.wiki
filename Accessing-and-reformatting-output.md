@@ -7,7 +7,8 @@ First, lets take a look at how output is stored natively by CatMAP. Create a scr
 ```python
 from catmap.model import ReactionModel
 
-model = ReactionModel(setup_file='CO_oxidation.log')```
+model = ReactionModel(setup_file='CO_oxidation.log')
+```
 
 which reads the model (along with outputs) into the script. The model, after its run, will have "map" attributes for each output variable. The map is a python list structured like:
 
@@ -17,7 +18,9 @@ which reads the model (along with outputs) into the script. The model, after its
 [[x_1,y_1],[out_1_0, out_1_1, ... , out_1_n]],
 ...,
 [[x_m,y_m],[out_m_0, out_m_1, ... , out_m_n]]
-]```
+]
+```
+
 where x and y represent descriptor values, and out_i_j represents the output vector at each point. For example, the coverage map on the CO oxidation model. Add the following to the script:
 
 ```python

@@ -9,6 +9,7 @@ This page presents a collection of tutorials. It is suggested that first-time us
 Additional Features
 * [Using Thermodynamic Descriptors](Using Thermodynamic Descriptors)
 * [Including Adsorbate-Adsorbate Interactions](Including adsorbate adsorbate interactions)
+* [Accessing and reformatting output](Accessing and reformatting output)
 
 After finishing the above tutorials users should be prepared to browse the "Examples" for more examples of how to use  the code and generate more specialized micro-kinetic models. If you find this software useful and have a working example you are encouraged to add it to the "Examples" collection by contacting the developers at [mkm-developers@stanford.edu](mailto:mkm-developers@stanford.edu). 
 

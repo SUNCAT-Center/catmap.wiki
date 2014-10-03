@@ -78,8 +78,10 @@ from catmap.model import ReactionModel
 import sys
 
 output_variable = sys.argv[1]
-
-model = ReactionModel(setup_file='CO_oxidation.log')
+logfile = glob('*.log')
+if len(logfile) > 1:
+    raise InputError('Ambiguous logfile. Ensure that only one file ends with .log')
+model = ReactionModel(setup_file=logfile[0])
 
 if output_variable == 'rate_control':
     dim = 2
@@ -127,4 +129,46 @@ f.write(table)
 f.close()
 ```
 
-This should give you the ability to import CatMAP output into pretty much any other analysis or plotting program. However, if you are a matplotlib loyalist you may want to try to edit the figure objects directly, or perhaps even exploit the plotting capabilities of CatMAP to plot some "map" other than those created by CatMAP. For example, lets say that for whatever reason we wanted to plot the coverage of CO* times the rate of CO<sub>2</sub> formation.
+This should give you the ability to import CatMAP output into pretty much any other analysis or plotting program. However, if you are a matplotlib loyalist you may want to try to edit the figure objects directly, or perhaps even exploit the plotting capabilities of CatMAP to plot some "map" other than those created by CatMAP. For example, lets say that for whatever reason we wanted to plot the coverage of CO* times the rate of CO<sub>2</sub> formation. We can do this by creating a python script:
+
+```python
+from catmap.model import ReactionModel
+from catmap.analyze import VectorMap
+
+log_file = 'CO_oxidation.log'
+model = ReactionModel(setup_file=log_file)
+
+CO_cvg_CO2_rate_map = []
+CO_idx = model.output_labels['coverage'].index('CO_s')
+CO2_idx = model.output_labels['production_rate'].index('CO2_g')
+
+for i,pt_cvg in enumerate(model.coverage_map):
+    pt_rate = model.production_rate_map[i]
+    pt,cvg = pt_cvg
+    pt_i,rate = pt_rate
+    assert pt == pt_i #ensure that points are the same
+
+    CO_cvg = cvg[CO_idx]
+    CO2_rate = rate[CO2_idx]
+    CO_cvg_CO2_rate_map.append([pt,[CO_cvg*CO2_rate]]) #multiply the two and store in new map
+
+model.CO_cvg_CO2_rate_map = CO_cvg_CO2_rate_map #trick the model into thinking it has this output
+model.output_labels['CO_cvg_CO2_rate'] = ['theta_CO*r_CO2']
+
+vm = VectorMap(model)
+vm.plot_variable = 'CO_cvg_CO2_rate' #tell the model to plot the output you just created
+vm.log_scale = True #rates should be plotted on a log-scale
+vm.min = 1e-25 #minimum rate to plot
+vm.max = 1e3 #maximum rate to plot
+vm.threshold = 1e-25 #anything below this is considered to be 0
+vm.subplots_adjust_kwargs = {'left':0.2,'right':0.8,'bottom':0.15}
+fig = vm.plot(save='CO_cvg_CO2_rate.pdf')
+```
+If you run this script you will have a CatMAP-style plot of the CO* coverage multiplied by the CO<sub>2</sub> formation rate. If you want to make post-processing modifications to the plot, then you should note that the output of the `VectorMap.plot` function is actually a `matplotlib.figure` object. You can get the handles for each axis by iterating through the `figure.axes` attribute. Sometimes it is convenient to label each axis the first time through to know which one you are editing. For example, add the following lines to the script:
+```python
+for j,ax in enumerate(fig.axes):
+    ax.annotate(str(j), [0.05,0.9], color='w', xycoords='axes fraction')
+
+fig.savefig('figure_with_axes_labels.pdf')
+```
+Now if you look at the plot you will see the main axis is labeled 0, while the colorbar is 1. You can then edit the axes properties using matplotlib. Manipulating matplotlib figures is beyond the scope of this tutorial, but there is plenty of good documentation at http://matplotlib.org/.

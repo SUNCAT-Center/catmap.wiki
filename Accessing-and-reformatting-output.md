@@ -74,8 +74,9 @@ coverages [6.405288638345848e-12, 0.024816133631270124, 3.477726129600161e-13, 6
 Based on this, you can probably see how to create a text table containing coverage outputs. All the other outputs follow the same basic format; however, there are a few tricky situations when looking at other outputs. For example, the "labels" for reaction-specific quantities (rates, rate constants, etc.) are actually lists which need to be flattened into strings. Even more difficult are "matrix" outputs like rate control, where the output is a list of lists rather than a single list. To make life easier I have created the following script which should create a tab-separated text table from any output (.log) file created by CatMAP. Just place this script into the output directory, and run it with the name of the output of interest as its first argument.
 
 ```python
-from catmap.model import ReactionModel
+from glob import glob
 import sys
+from catmap.model import ReactionModel
 
 output_variable = sys.argv[1]
 logfile = glob('*.log')

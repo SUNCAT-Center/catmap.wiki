@@ -112,3 +112,10 @@ See [1 - Generating an Input File](wiki/1 Generating an Input File) for more inf
 * *Analysis:*
 * *MechanismAnalysis:*
     * rxn_mechanisms - dictionary of lists of integers. Each integer corresponds to an elementary step. Elementary steps are indexed in the order that they are input with 1 being the first index. Negative integers are used to designate reverse reactions. [dictionary of string:list of integers]
+
+
+
+***
+
+
+![CatMAP logo](https://cloud.githubusercontent.com/assets/5445522/6660427/f385b8f8-cb55-11e4-8221-cb5b12214137.png)

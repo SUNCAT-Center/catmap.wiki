@@ -172,9 +172,9 @@ Next, we need to decide on a choice of reference molecules. One simple option fo
 
 ```python
 ref_dict = {}
-ref_dict['H'] = 0.5*abinitio_energies['H2_g']
-ref_dict['O'] = abinitio_energies['H2O_g'] - 2*ref_dict['H']
-ref_dict['C'] = abinitio_energies['CH4_g'] - 4*ref_dict['H']
+ref_dict['H'] = 0.5*abinitio_energies['H2_gas']
+ref_dict['O'] = abinitio_energies['H2O_gas'] - 2*ref_dict['H']
+ref_dict['C'] = abinitio_energies['CH4_gas'] - 4*ref_dict['H']
 ref_dict['111'] = abinitio_energies['slab_111']
 ```
 

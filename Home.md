@@ -1,3 +1,5 @@
+> **CatMAP's documentation is being moved to [readthedocs](catmap.readthedocs.org). At the moment this wiki contains less errors/broken links for the tutorials, but the [readthedocs](catmap.readthedocs.org) site contains all the source code documentation and a slightly modified organizational scheme. Until the conversion is complete you may want to reference both.**
+
 Welcome to the CatMAP wiki! A brief overview of the purpose of this tool is provided below. For more information on how to use CatMAP have a look at [Installation](wiki/Installation) and [Tutorials](wiki/Tutorials). If you are interested in developing see the [Developer Info](wiki/Developer Info) page, and sign up for the [mailing list](https://mailman.stanford.edu/mailman/listinfo/mkm-developers).
 
 ##Code Overview

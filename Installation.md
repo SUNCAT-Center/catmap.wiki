@@ -25,7 +25,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 After ensuring that you have the dependencies, change to the directory where you want the CatMAP source to be installed (we will call it $CATMAP):
 ```bash
 $ cd $CATMAP
-$ git clone https://github.com/ajmedford/catmap.git
+$ git clone https://github.com/suncat-center/catmap.git
 ```
 This will clone the repository into a directory called "catmap". Next, you need to add the location of the CatMAP source code to the $PYTHONPATH environment variable so that python knows where to find it:
 
